@@ -17,6 +17,9 @@ const translations = {
         installText: "تثبيت تطبيق Sadaka على هاتفك لسهولة الوصول",
         installBtn: "تثبيت",
         shareText: "تطبيق Sadaka الصدقة الجارية - مواقيت الصلاة، الأذكار، والقبلة: ",
+        counterLabel: "التكرار",
+        counterAction: "عدّ هذا الذكر",
+        resetLabel: "إعادة",
         tabs: { morning: "الصباح", evening: "المساء", sleep: "النوم", wakeup: "الاستيقاظ", travel: "السفر", mosque: "المسجد", food: "الطعام" },
         prayers: { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" }
     },
@@ -31,36 +34,39 @@ const translations = {
         installText: "Install Sadaka app on your phone",
         installBtn: "Install",
         shareText: "Sadaka App - Prayer times, Adhkar and Qibla: ",
+        counterLabel: "Count",
+        counterAction: "Count this dhikr",
+        resetLabel: "Reset",
         tabs: { morning: "Morning", evening: "Evening", sleep: "Sleep", wakeup: "Waking", travel: "Travel", mosque: "Mosque", food: "Food" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     fr: {
-        prayerTitle: "Horaires des prières", qiblaTitle: "Direction de la Qibla", hadithTitle: "Hadith du jour", adhkarHeaderTitle: "Invocations", settingsTitle: "Paramètres", notifText: "Activer les notifications", nextPrayer: "Prochaine prière:", installText: "Installer l'application Sadaka", installBtn: "Installer", shareText: "Application Sadaka: ",
+        prayerTitle: "Horaires des prières", qiblaTitle: "Direction de la Qibla", hadithTitle: "Hadith du jour", adhkarHeaderTitle: "Invocations", settingsTitle: "Paramètres", notifText: "Activer les notifications", nextPrayer: "Prochaine prière:", installText: "Installer l'application Sadaka", installBtn: "Installer", shareText: "Application Sadaka: ", counterLabel: "Répétition", counterAction: "Compter cette invocation", resetLabel: "Réinitialiser",
         tabs: { morning: "Matin", evening: "Soir", sleep: "Sommeil", wakeup: "Réveil", travel: "Voyage", mosque: "Mosquée", food: "Nourriture" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     es: {
-        prayerTitle: "Horarios de oración", qiblaTitle: "Dirección de la Qibla", hadithTitle: "Hadiz del día", adhkarHeaderTitle: "Adhkar", settingsTitle: "Ajustes", notifText: "Activar notificaciones", nextPrayer: "Próxima oración:", installText: "Instalar la aplicación Sadaka", installBtn: "Instalar", shareText: "App Sadaka: ",
+        prayerTitle: "Horarios de oración", qiblaTitle: "Dirección de la Qibla", hadithTitle: "Hadiz del día", adhkarHeaderTitle: "Adhkar", settingsTitle: "Ajustes", notifText: "Activar notificaciones", nextPrayer: "Próxima oración:", installText: "Instalar la aplicación Sadaka", installBtn: "Instalar", shareText: "App Sadaka: ", counterLabel: "Repeticiones", counterAction: "Contar este dhikr", resetLabel: "Reiniciar",
         tabs: { morning: "Mañana", evening: "Tarde", sleep: "Dormir", wakeup: "Despertar", travel: "Viaje", mosque: "Mezquita", food: "Comida" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     de: {
-        prayerTitle: "Gebetszeiten", qiblaTitle: "Qibla-Richtung", hadithTitle: "Hadith des Tages", adhkarHeaderTitle: "Adhkar", settingsTitle: "Einstellungen", notifText: "Benachrichtigungen aktivieren", nextPrayer: "Nächstes Gebet:", installText: "Sadaka App installieren", installBtn: "Installieren", shareText: "Sadaka App: ",
+        prayerTitle: "Gebetszeiten", qiblaTitle: "Qibla-Richtung", hadithTitle: "Hadith des Tages", adhkarHeaderTitle: "Adhkar", settingsTitle: "Einstellungen", notifText: "Benachrichtigungen aktivieren", nextPrayer: "Nächstes Gebet:", installText: "Sadaka App installieren", installBtn: "Installieren", shareText: "Sadaka App: ", counterLabel: "Wiederholungen", counterAction: "Dieses Dhikr zählen", resetLabel: "Zurücksetzen",
         tabs: { morning: "Morgen", evening: "Abend", sleep: "Schlaf", wakeup: "Aufwachen", travel: "Reise", mosque: "Moschee", food: "Essen" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     ru: {
-        prayerTitle: "Время намаза", qiblaTitle: "Направление Киблы", hadithTitle: "Хадис дня", adhkarHeaderTitle: "Азкары", settingsTitle: "Настройки", notifText: "Включить уведомления", nextPrayer: "Следующая молитва:", installText: "Установить приложение Sadaka", installBtn: "Установить", shareText: "Приложение Sadaka: ",
+        prayerTitle: "Время намаза", qiblaTitle: "Направление Киблы", hadithTitle: "Хадис дня", adhkarHeaderTitle: "Азкары", settingsTitle: "Настройки", notifText: "Включить уведомления", nextPrayer: "Следующая молитва:", installText: "Установить приложение Sadaka", installBtn: "Установить", shareText: "Приложение Sadaka: ", counterLabel: "Повторения", counterAction: "Считать этот зикр", resetLabel: "Сбросить",
         tabs: { morning: "Утро", evening: "Вечер", sleep: "Сон", wakeup: "Пробуждение", travel: "Путешествие", mosque: "Мечеть", food: "Еда" },
         prayers: { Fajr: "Фаджр", Dhuhr: "Зухр", Asr: "Аср", Maghrib: "Магриб", Isha: "Иша" }
     },
     tr: {
-        prayerTitle: "Namaz Vakitleri", qiblaTitle: "Kıble Yönü", hadithTitle: "Günün Hadisi", adhkarHeaderTitle: "Zikirler", settingsTitle: "Ayarlar", notifText: "Bildirimleri Etkinleştir", nextPrayer: "Sonraki vakit:", installText: "Sadaka uygulamasını yükle", installBtn: "Yükle", shareText: "Sadaka Uygulaması: ",
+        prayerTitle: "Namaz Vakitleri", qiblaTitle: "Kıble Yönü", hadithTitle: "Günün Hadisi", adhkarHeaderTitle: "Zikirler", settingsTitle: "Ayarlar", notifText: "Bildirimleri Etkinleştir", nextPrayer: "Sonraki vakit:", installText: "Sadaka uygulamasını yükle", installBtn: "Yükle", shareText: "Sadaka Uygulaması: ", counterLabel: "Tekrar", counterAction: "Bu zikri say", resetLabel: "Sıfırla",
         tabs: { morning: "Sabah", evening: "Akşam", sleep: "Uyku", wakeup: "Uyanma", travel: "Yolculuk", mosque: "Cami", food: "Yemek" },
         prayers: { Fajr: "İmsak", Dhuhr: "Öğle", Asr: "İkindi", Maghrib: "Akşam", Isha: "Yatsı" }
     },
     id: {
-        prayerTitle: "Jadwal Sholat", qiblaTitle: "Arah Kiblat", hadithTitle: "Hadits Harian", adhkarHeaderTitle: "Dzikir & Doa", settingsTitle: "Pengaturan", notifText: "Aktifkan Notifikasi", nextPrayer: "Sholat berikutnya:", installText: "Instal aplikasi Sadaka", installBtn: "Instal", shareText: "Aplikasi Sadaka: ",
+        prayerTitle: "Jadwal Sholat", qiblaTitle: "Arah Kiblat", hadithTitle: "Hadits Harian", adhkarHeaderTitle: "Dzikir & Doa", settingsTitle: "Pengaturan", notifText: "Aktifkan Notifikasi", nextPrayer: "Sholat berikutnya:", installText: "Instal aplikasi Sadaka", installBtn: "Instal", shareText: "Aplikasi Sadaka: ", counterLabel: "Pengulangan", counterAction: "Hitung dzikir ini", resetLabel: "Atur ulang",
         tabs: { morning: "Pagi", evening: "Petang", sleep: "Tidur", wakeup: "Bangun", travel: "Bepergian", mosque: "Masjid", food: "Makanan" },
         prayers: { Fajr: "Subuh", Dhuhr: "Dzuhur", Asr: "Ashar", Maghrib: "Maghrib", Isha: "Isya" }
     }
@@ -357,22 +363,66 @@ async function loadAdhkar(category) {
             return;
         }
 
+        const t = translations[currentLang] || translations.en;
         filtered.forEach(item => {
             const contentObj = item.content || {};
             const refObj = item.reference || {};
             
             const content = contentObj[currentLang] || contentObj['ar'] || Object.values(contentObj)[0] || "";
             const ref = refObj[currentLang] || refObj['ar'] || Object.values(refObj)[0] || "";
+            const repeat = Number.isInteger(item.repeat) && item.repeat > 0 ? item.repeat : 1;
+            const date = new Date();
+            const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+            const progressKey = `sadaka_dhikr_${dateKey}_${category}_${item.id}`;
+            const savedCount = Number(localStorage.getItem(progressKey));
+            let count = Number.isInteger(savedCount) ? Math.min(Math.max(savedCount, 0), repeat) : 0;
 
             const div = document.createElement('div');
             div.className = 'dhikr-card';
-            div.innerHTML = `
-                <div class="dhikr-text">${content}</div>
-                <div class="dhikr-bottom">
-                    <span class="counter-badge">التكرار: ${item.repeat || 1}</span>
-                    <span>${ref}</span>
-                </div>
-            `;
+            const text = document.createElement('div');
+            text.className = 'dhikr-text';
+            text.textContent = content;
+
+            const bottom = document.createElement('div');
+            bottom.className = 'dhikr-bottom';
+            const reference = document.createElement('span');
+            reference.textContent = ref;
+
+            const actions = document.createElement('div');
+            actions.className = 'dhikr-actions';
+            const countButton = document.createElement('button');
+            countButton.type = 'button';
+            countButton.className = 'counter-badge dhikr-count';
+            countButton.setAttribute('aria-label', t.counterAction);
+            const countText = document.createElement('span');
+            const resetButton = document.createElement('button');
+            resetButton.type = 'button';
+            resetButton.className = 'dhikr-reset';
+            resetButton.textContent = t.resetLabel;
+            resetButton.setAttribute('aria-label', t.resetLabel);
+
+            const updateCount = () => {
+                countText.textContent = `${t.counterLabel}: ${count}/${repeat}`;
+                countButton.setAttribute('aria-label', `${t.counterAction}: ${count}/${repeat}`);
+                countButton.disabled = count >= repeat;
+                countButton.classList.toggle('complete', count >= repeat);
+            };
+            countButton.appendChild(countText);
+            countButton.addEventListener('click', () => {
+                count = Math.min(count + 1, repeat);
+                localStorage.setItem(progressKey, String(count));
+                updateCount();
+            });
+            resetButton.addEventListener('click', () => {
+                count = 0;
+                localStorage.removeItem(progressKey);
+                updateCount();
+            });
+
+            updateCount();
+            actions.append(countButton, resetButton);
+            bottom.append(actions, reference);
+            div.append(text, bottom);
             adhkarListContainer.appendChild(div);
         });
     } catch (error) {

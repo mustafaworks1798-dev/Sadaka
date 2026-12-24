@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sadaka-cache-v1';
+const CACHE_NAME = 'sadaka-cache-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
@@ -7,8 +7,8 @@ const ASSETS_TO_CACHE = [
   './manifest.json',
   './adhkar.json',
   './hediths.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 // Install: pre-cache the core app shell
