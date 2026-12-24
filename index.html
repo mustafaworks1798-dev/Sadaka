@@ -8,8 +8,8 @@
     <!-- PWA & Manifest Links -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#10b981">
-    <link rel="icon" href="icons/icon-192.png" type="image/png">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" href="icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon-192.png">
     
     <!-- CSS Link -->
     <link rel="stylesheet" href="style.css">
@@ -50,7 +50,12 @@
 
     <!-- Main Container -->
     <main class="container">
+        <nav class="view-nav" aria-label="أقسام التطبيق">
+            <button type="button" class="view-tab active" data-view="homeView" aria-pressed="true" id="homeNav">الرئيسية</button>
+            <button type="button" class="view-tab" data-view="adhkarView" aria-pressed="false" id="adhkarNav">الأذكار</button>
+        </nav>
 
+        <div id="homeView">
         <!-- PWA Install Banner -->
         <div id="installBanner" class="install-banner hidden">
             <div class="install-info">
@@ -105,27 +110,7 @@
             </div>
         </section>
 
-        <!-- Section 4: Adhkar Category Selector & List -->
-        <section class="card adhkar-section">
-            <div class="section-title">
-                <i class="fa-solid fa-hands-praying"></i>
-                <h2 id="adhkarHeaderTitle">الأذكار والأدعية</h2>
-            </div>
-            <!-- Categories Tabs -->
-            <div class="adhkar-tabs" id="adhkarTabs">
-                <button class="tab-btn active" data-category="morning" id="tabMorning">الصباح</button>
-                <button class="tab-btn" data-category="evening" id="tabEvening">المساء</button>
-                <button class="tab-btn" data-category="sleep" id="tabSleep">النوم</button>
-                <button class="tab-btn" data-category="wakeup" id="tabWakeup">الاستيقاظ</button>
-                <button class="tab-btn" data-category="travel" id="tabTravel">السفر</button>
-                <button class="tab-btn" data-category="mosque" id="tabMosque">المسجد</button>
-                <button class="tab-btn" data-category="food" id="tabFood">الطعام</button>
-            </div>
-            <!-- Adhkar Items List -->
-            <div class="adhkar-list" id="adhkarList"></div>
-        </section>
-
-        <!-- Section 5: Settings & Notifications -->
+        <!-- Section 4: Settings & Notifications -->
         <section class="card settings-section">
             <div class="section-title">
                 <i class="fa-solid fa-gear"></i>
@@ -138,6 +123,27 @@
                     <span class="slider round"></span>
                 </label>
             </div>
+        </section>
+        </div>
+
+        <section class="card adhkar-section" id="adhkarView" hidden>
+            <div class="section-title">
+                <i class="fa-solid fa-hands-praying"></i>
+                <h2 id="adhkarHeaderTitle">الأذكار والأدعية</h2>
+            </div>
+            <div class="adhkar-tabs" id="adhkarTabs">
+                <button class="tab-btn active" data-category="morning" id="tabMorning">الصباح</button>
+                <button class="tab-btn" data-category="evening" id="tabEvening">المساء</button>
+                <button class="tab-btn" data-category="sleep" id="tabSleep">النوم</button>
+                <button class="tab-btn" data-category="wakeup" id="tabWakeup">الاستيقاظ</button>
+                <button class="tab-btn" data-category="travel" id="tabTravel">السفر</button>
+                <button class="tab-btn" data-category="mosque" id="tabMosque">المسجد</button>
+                <button class="tab-btn" data-category="ablution" id="tabAblution">الوضوء</button>
+                <button class="tab-btn" data-category="home" id="tabHome">المنزل</button>
+                <button class="tab-btn" data-category="food" id="tabFood">الطعام</button>
+                <button class="tab-btn" data-category="general" id="tabGeneral">أذكار عامة</button>
+            </div>
+            <div class="adhkar-list" id="adhkarList"></div>
         </section>
 
     </main>
