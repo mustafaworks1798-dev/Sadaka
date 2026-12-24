@@ -17,10 +17,16 @@ const translations = {
         installText: "تثبيت تطبيق Sadaka على هاتفك لسهولة الوصول",
         installBtn: "تثبيت",
         shareText: "تطبيق Sadaka الصدقة الجارية - مواقيت الصلاة، الأذكار، والقبلة: ",
+        homeNav: "الرئيسية",
+        adhkarNav: "الأذكار",
+        narratorLabel: "الراوي",
+        sourceLabel: "المصدر",
+        home: "المنزل",
+        general: "أذكار عامة",
         counterLabel: "التكرار",
         counterAction: "عدّ هذا الذكر",
         resetLabel: "إعادة",
-        tabs: { morning: "الصباح", evening: "المساء", sleep: "النوم", wakeup: "الاستيقاظ", travel: "السفر", mosque: "المسجد", food: "الطعام" },
+        tabs: { morning: "الصباح", evening: "المساء", sleep: "النوم", wakeup: "الاستيقاظ", travel: "السفر", mosque: "المسجد", ablution: "الوضوء", home: "المنزل", food: "الطعام", general: "أذكار عامة" },
         prayers: { Fajr: "الفجر", Dhuhr: "الظهر", Asr: "العصر", Maghrib: "المغرب", Isha: "العشاء" }
     },
     en: {
@@ -34,40 +40,46 @@ const translations = {
         installText: "Install Sadaka app on your phone",
         installBtn: "Install",
         shareText: "Sadaka App - Prayer times, Adhkar and Qibla: ",
+        homeNav: "Home",
+        adhkarNav: "Adhkar",
+        narratorLabel: "Narrator",
+        sourceLabel: "Source",
+        home: "Home",
+        general: "General",
         counterLabel: "Count",
         counterAction: "Count this dhikr",
         resetLabel: "Reset",
-        tabs: { morning: "Morning", evening: "Evening", sleep: "Sleep", wakeup: "Waking", travel: "Travel", mosque: "Mosque", food: "Food" },
+        tabs: { morning: "Morning", evening: "Evening", sleep: "Sleep", wakeup: "Waking", travel: "Travel", mosque: "Mosque", ablution: "Ablution", home: "Home", food: "Food", general: "General" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     fr: {
-        prayerTitle: "Horaires des prières", qiblaTitle: "Direction de la Qibla", hadithTitle: "Hadith du jour", adhkarHeaderTitle: "Invocations", settingsTitle: "Paramètres", notifText: "Activer les notifications", nextPrayer: "Prochaine prière:", installText: "Installer l'application Sadaka", installBtn: "Installer", shareText: "Application Sadaka: ", counterLabel: "Répétition", counterAction: "Compter cette invocation", resetLabel: "Réinitialiser",
-        tabs: { morning: "Matin", evening: "Soir", sleep: "Sommeil", wakeup: "Réveil", travel: "Voyage", mosque: "Mosquée", food: "Nourriture" },
+        prayerTitle: "Horaires des prières", qiblaTitle: "Direction de la Qibla", hadithTitle: "Hadith du jour", adhkarHeaderTitle: "Invocations", settingsTitle: "Paramètres", notifText: "Activer les notifications", nextPrayer: "Prochaine prière:", installText: "Installer l'application Sadaka", installBtn: "Installer", shareText: "Application Sadaka: ", homeNav: "Accueil", adhkarNav: "Invocations", narratorLabel: "Rapporteur", sourceLabel: "Source", home: "Maison", general: "Général", counterLabel: "Répétition", counterAction: "Compter cette invocation", resetLabel: "Réinitialiser",
+        tabs: { morning: "Matin", evening: "Soir", sleep: "Sommeil", wakeup: "Réveil", travel: "Voyage", mosque: "Mosquée", ablution: "Ablutions", home: "Maison", food: "Nourriture", general: "Général" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     es: {
-        prayerTitle: "Horarios de oración", qiblaTitle: "Dirección de la Qibla", hadithTitle: "Hadiz del día", adhkarHeaderTitle: "Adhkar", settingsTitle: "Ajustes", notifText: "Activar notificaciones", nextPrayer: "Próxima oración:", installText: "Instalar la aplicación Sadaka", installBtn: "Instalar", shareText: "App Sadaka: ", counterLabel: "Repeticiones", counterAction: "Contar este dhikr", resetLabel: "Reiniciar",
-        tabs: { morning: "Mañana", evening: "Tarde", sleep: "Dormir", wakeup: "Despertar", travel: "Viaje", mosque: "Mezquita", food: "Comida" },
+        prayerTitle: "Horarios de oración", qiblaTitle: "Dirección de la Qibla", hadithTitle: "Hadiz del día", adhkarHeaderTitle: "Adhkar", settingsTitle: "Ajustes", notifText: "Activar notificaciones", nextPrayer: "Próxima oración:", installText: "Instalar la aplicación Sadaka", installBtn: "Instalar", shareText: "App Sadaka: ", homeNav: "Inicio", adhkarNav: "Adhkar", narratorLabel: "Narrador", sourceLabel: "Fuente", home: "Hogar", general: "General", counterLabel: "Repeticiones", counterAction: "Contar este dhikr", resetLabel: "Reiniciar",
+        tabs: { morning: "Mañana", evening: "Tarde", sleep: "Dormir", wakeup: "Despertar", travel: "Viaje", mosque: "Mezquita", ablution: "Ablución", home: "Hogar", food: "Comida", general: "General" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     de: {
-        prayerTitle: "Gebetszeiten", qiblaTitle: "Qibla-Richtung", hadithTitle: "Hadith des Tages", adhkarHeaderTitle: "Adhkar", settingsTitle: "Einstellungen", notifText: "Benachrichtigungen aktivieren", nextPrayer: "Nächstes Gebet:", installText: "Sadaka App installieren", installBtn: "Installieren", shareText: "Sadaka App: ", counterLabel: "Wiederholungen", counterAction: "Dieses Dhikr zählen", resetLabel: "Zurücksetzen",
-        tabs: { morning: "Morgen", evening: "Abend", sleep: "Schlaf", wakeup: "Aufwachen", travel: "Reise", mosque: "Moschee", food: "Essen" },
+        prayerTitle: "Gebetszeiten", qiblaTitle: "Qibla-Richtung", hadithTitle: "Hadith des Tages", adhkarHeaderTitle: "Adhkar", settingsTitle: "Einstellungen", notifText: "Benachrichtigungen aktivieren", nextPrayer: "Nächstes Gebet:", installText: "Sadaka App installieren", installBtn: "Installieren", shareText: "Sadaka App: ", homeNav: "Startseite", adhkarNav: "Adhkar", narratorLabel: "Überlieferer", sourceLabel: "Quelle", home: "Zuhause", general: "Allgemein", counterLabel: "Wiederholungen", counterAction: "Dieses Dhikr zählen", resetLabel: "Zurücksetzen",
+        tabs: { morning: "Morgen", evening: "Abend", sleep: "Schlaf", wakeup: "Aufwachen", travel: "Reise", mosque: "Moschee", ablution: "Gebetswaschung", home: "Zuhause", food: "Essen", general: "Allgemein" },
         prayers: { Fajr: "Fajr", Dhuhr: "Dhuhr", Asr: "Asr", Maghrib: "Maghrib", Isha: "Isha" }
     },
     ru: {
-        prayerTitle: "Время намаза", qiblaTitle: "Направление Киблы", hadithTitle: "Хадис дня", adhkarHeaderTitle: "Азкары", settingsTitle: "Настройки", notifText: "Включить уведомления", nextPrayer: "Следующая молитва:", installText: "Установить приложение Sadaka", installBtn: "Установить", shareText: "Приложение Sadaka: ", counterLabel: "Повторения", counterAction: "Считать этот зикр", resetLabel: "Сбросить",
-        tabs: { morning: "Утро", evening: "Вечер", sleep: "Сон", wakeup: "Пробуждение", travel: "Путешествие", mosque: "Мечеть", food: "Еда" },
+        prayerTitle: "Время намаза", qiblaTitle: "Направление Киблы", hadithTitle: "Хадис дня", adhkarHeaderTitle: "Азкары", settingsTitle: "Настройки", notifText: "Включить уведомления", nextPrayer: "Следующая молитва:", installText: "Установить приложение Sadaka", installBtn: "Установить", shareText: "Приложение Sadaka: ", homeNav: "Главная", adhkarNav: "Азкары", narratorLabel: "Передатчик", sourceLabel: "Источник", home: "Дом", general: "Общие", counterLabel: "Повторения", counterAction: "Считать этот зикр", resetLabel: "Сбросить",
+        tabs: { morning: "Утро", evening: "Вечер", sleep: "Сон", wakeup: "Пробуждение", travel: "Путешествие", mosque: "Мечеть", ablution: "Омовение", home: "Дом", food: "Еда", general: "Общие" },
         prayers: { Fajr: "Фаджр", Dhuhr: "Зухр", Asr: "Аср", Maghrib: "Магриб", Isha: "Иша" }
     },
     tr: {
-        prayerTitle: "Namaz Vakitleri", qiblaTitle: "Kıble Yönü", hadithTitle: "Günün Hadisi", adhkarHeaderTitle: "Zikirler", settingsTitle: "Ayarlar", notifText: "Bildirimleri Etkinleştir", nextPrayer: "Sonraki vakit:", installText: "Sadaka uygulamasını yükle", installBtn: "Yükle", shareText: "Sadaka Uygulaması: ", counterLabel: "Tekrar", counterAction: "Bu zikri say", resetLabel: "Sıfırla",
-        tabs: { morning: "Sabah", evening: "Akşam", sleep: "Uyku", wakeup: "Uyanma", travel: "Yolculuk", mosque: "Cami", food: "Yemek" },
+        prayerTitle: "Namaz Vakitleri", qiblaTitle: "Kıble Yönü", hadithTitle: "Günün Hadisi", adhkarHeaderTitle: "Zikirler", settingsTitle: "Ayarlar", notifText: "Bildirimleri Etkinleştir", nextPrayer: "Sonraki vakit:", installText: "Sadaka uygulamasını yükle", installBtn: "Yükle", shareText: "Sadaka Uygulaması: ", homeNav: "Ana Sayfa", adhkarNav: "Zikirler", narratorLabel: "Ravi", sourceLabel: "Kaynak", home: "Ev", general: "Genel", counterLabel: "Tekrar", counterAction: "Bu zikri say", resetLabel: "Sıfırla",
+        tabs: { morning: "Sabah", evening: "Akşam", sleep: "Uyku", wakeup: "Uyanma", travel: "Yolculuk", mosque: "Cami", ablution: "Abdest", home: "Ev", food: "Yemek", general: "Genel" },
         prayers: { Fajr: "İmsak", Dhuhr: "Öğle", Asr: "İkindi", Maghrib: "Akşam", Isha: "Yatsı" }
     },
     id: {
-        prayerTitle: "Jadwal Sholat", qiblaTitle: "Arah Kiblat", hadithTitle: "Hadits Harian", adhkarHeaderTitle: "Dzikir & Doa", settingsTitle: "Pengaturan", notifText: "Aktifkan Notifikasi", nextPrayer: "Sholat berikutnya:", installText: "Instal aplikasi Sadaka", installBtn: "Instal", shareText: "Aplikasi Sadaka: ", counterLabel: "Pengulangan", counterAction: "Hitung dzikir ini", resetLabel: "Atur ulang",
-        tabs: { morning: "Pagi", evening: "Petang", sleep: "Tidur", wakeup: "Bangun", travel: "Bepergian", mosque: "Masjid", food: "Makanan" },
+        prayerTitle: "Jadwal Sholat", qiblaTitle: "Arah Kiblat", hadithTitle: "Hadits Harian", adhkarHeaderTitle: "Dzikir & Doa", settingsTitle: "Pengaturan", notifText: "Aktifkan Notifikasi", nextPrayer: "Sholat berikutnya:", installText: "Instal aplikasi Sadaka", installBtn: "Instal", shareText: "Aplikasi Sadaka: ", homeNav: "Beranda", adhkarNav: "Dzikir", narratorLabel: "Perawi", sourceLabel: "Sumber", home: "Rumah", general: "Umum", counterLabel: "Pengulangan", counterAction: "Hitung dzikir ini", resetLabel: "Atur ulang",
+        tabs: { morning: "Pagi", evening: "Petang", sleep: "Tidur", wakeup: "Bangun", travel: "Bepergian", mosque: "Masjid", ablution: "Wudu", home: "Rumah", food: "Makanan", general: "Umum" },
         prayers: { Fajr: "Subuh", Dhuhr: "Dzuhur", Asr: "Ashar", Maghrib: "Maghrib", Isha: "Isya" }
     }
 };
@@ -141,7 +153,8 @@ function initLanguageAndFirstOpen() {
         document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
         updateStaticTexts();
         loadDailyHadith();
-        loadAdhkar(document.querySelector('.tab-btn.active').dataset.category);
+        const activeTab = document.querySelector('.tab-btn.active');
+        loadAdhkar(activeTab.dataset.category);
         if (prayerTimesData) renderPrayerTimes(prayerTimesData);
     });
 }
@@ -157,6 +170,8 @@ function updateStaticTexts() {
     document.getElementById('nextPrayerLabel').innerText = t.nextPrayer;
     document.getElementById('installText').innerText = t.installText;
     document.getElementById('installBtn').innerText = t.installBtn;
+    document.getElementById('homeNav').innerText = t.homeNav;
+    document.getElementById('adhkarNav').innerText = t.adhkarNav;
 
     Object.keys(t.tabs).forEach(key => {
         const btn = document.querySelector(`.tab-btn[data-category="${key}"]`);
@@ -368,8 +383,10 @@ async function loadAdhkar(category) {
             const contentObj = item.content || {};
             const refObj = item.reference || {};
             
-            const content = contentObj[currentLang] || contentObj['ar'] || Object.values(contentObj)[0] || "";
+            const content = contentObj.ar || "";
+            const translation = currentLang === 'ar' ? "" : contentObj[currentLang] || "";
             const ref = refObj[currentLang] || refObj['ar'] || Object.values(refObj)[0] || "";
+            const narrator = item.narrator || "";
             const repeat = Number.isInteger(item.repeat) && item.repeat > 0 ? item.repeat : 1;
             const date = new Date();
             const dateKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -381,12 +398,26 @@ async function loadAdhkar(category) {
             div.className = 'dhikr-card';
             const text = document.createElement('div');
             text.className = 'dhikr-text';
+            text.lang = 'ar';
+            text.dir = 'rtl';
             text.textContent = content;
+
+            const translatedText = document.createElement('div');
+            translatedText.className = 'dhikr-translation';
+            translatedText.lang = currentLang;
+            translatedText.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            translatedText.textContent = translation;
 
             const bottom = document.createElement('div');
             bottom.className = 'dhikr-bottom';
             const reference = document.createElement('span');
-            reference.textContent = ref;
+            reference.textContent = `${t.sourceLabel}: ${ref}`;
+            if (narrator) {
+                const narratorText = document.createElement('span');
+                narratorText.className = 'dhikr-narrator';
+                narratorText.textContent = `${t.narratorLabel}: ${narrator}`;
+                bottom.appendChild(narratorText);
+            }
 
             const actions = document.createElement('div');
             actions.className = 'dhikr-actions';
@@ -422,7 +453,9 @@ async function loadAdhkar(category) {
             updateCount();
             actions.append(countButton, resetButton);
             bottom.append(actions, reference);
-            div.append(text, bottom);
+            div.append(text);
+            if (translation) div.appendChild(translatedText);
+            div.append(bottom);
             adhkarListContainer.appendChild(div);
         });
     } catch (error) {
@@ -433,6 +466,19 @@ async function loadAdhkar(category) {
 
 // Event Listeners & Share Button & Notifications Setup
 function setupEventListeners() {
+    document.querySelectorAll('.view-tab').forEach(button => {
+        button.addEventListener('click', () => {
+            const showAdhkar = button.dataset.view === 'adhkarView';
+            document.getElementById('homeView').hidden = showAdhkar;
+            document.getElementById('adhkarView').hidden = !showAdhkar;
+            document.querySelectorAll('.view-tab').forEach(tab => {
+                const active = tab === button;
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-pressed', String(active));
+            });
+        });
+    });
+
     const tabs = document.querySelectorAll('.tab-btn');
     tabs.forEach(btn => {
         btn.addEventListener('click', (e) => {

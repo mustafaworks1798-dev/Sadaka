@@ -14,7 +14,7 @@
         "tr": "Sabah Zikirleri"
       },
       "content": {
-        "ar": "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+        "ar": "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.",
         "en": "We have reached the morning and at this very time unto Allah belongs dominion, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner. To Him belongs dominion, and to Him belongs praise, and He is able to do all things.",
         "fr": "Nous voilà au matin et la royauté appartient à Allah, et louange à Allah. Nulle divinité si ce n'est Allah, Seul sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
         "es": "Hemos llegado a la mañana y con ella el reino pertenece a Allah, y toda alabanza es para Allah. No hay más divinidad que Allah, Único, sin socio. Suyo es el reino y Suya es la alabanza, y Él es Todopoderoso sobre todas las cosas.",
@@ -33,7 +33,8 @@
         "ru": "Передал Муслим",
         "id": "Diriwayatkan oleh Muslim",
         "tr": "Müslim rivayet etmiştir"
-      }
+      },
+      "narrator": "عبد الله بن مسعود رضي الله عنه"
     },
     {
       "id": 2,
@@ -49,7 +50,7 @@
         "tr": "Ayetel Kürsi"
       },
       "content": {
-        "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تأخذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ.",
+        "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ.",
         "en": "Allah - there is no deity except Him, the Ever-Living, the Sustainer of all existence. Neither drowsiness overtakes Him nor sleep. To Him belongs whatever is in the heavens and whatever is on the earth.",
         "fr": "Allah ! Point de divinité à part Lui, le Vivant, Celui qui subsiste par Lui-même. Ni somnolence ni sommeil ne Le saisissent. À Lui appartient tout ce qui est dans les cieux et sur la terre.",
         "es": "¡Allah! No hay más divinidad que Él, el Viviente, el Sustentador de todo lo existente. Ni la somnolencia ni el sueño se apoderan de Él. Suyo es cuanto hay en los cielos y cuanto hay en la tierra.",
@@ -84,7 +85,7 @@
         "tr": "Seyyidül İstiğfar"
       },
       "content": {
-        "ar": "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فانه لا يغفر الذنوب إلا أنت.",
+        "ar": "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.",
         "en": "O Allah, You are my Lord, none has the right to be worshipped except You. You created me and I am Your servant, and I am faithful to my covenant and my promise to You as much as I am able. I seek refuge in You from the evil of what I have done. I acknowledge before You Your blessings upon me, and I acknowledge my sin, so forgive me, for indeed none forgives sins except You.",
         "fr": "Ô Allah, Tu es mon Seigneur, nulle divinité si ce n'est Toi, Tu m'as créé et je suis Ton serviteur. Je suis fidèle à ton engagement et à ta promesse autant que je le peux. Je cherche refuge auprès de Toi contre le mal de ce que j'ai fait. Je reconnais Tes bienfaits envers moi et je reconnais mon péché, pardonne-moi donc, car nul ne pardonne les péchés si ce n'Toi.",
         "es": "Oh Allah, Tú eres mi Señor, no hay más divinidad que Tú. Me has creado y soy Tu siervo, y cumplo con mi pacto y promesa hacia Ti tanto como puedo. Me refugio en Ti del mal de lo que he hecho. Reconozco Tus mercedes sobre mí y reconozco mi pecado, ¡así que perdóname!, porque nadie perdona los pecados sino Tú.",
@@ -103,7 +104,8 @@
         "ru": "Передал аль-Бухари",
         "id": "Diriwayatkan oleh Al-Bukhari",
         "tr": "Buhari rivayet etmiştir"
-      }
+      },
+      "narrator": "شداد بن أوس رضي الله عنه"
     },
     {
       "id": 4,
@@ -119,7 +121,7 @@
         "tr": "Akşam Zikirleri"
       },
       "content": {
-        "ar": "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.",
+        "ar": "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة وشر ما بعدها، رب أعوذ بك من الكسل وسوء الكبر، رب أعوذ بك من عذاب في النار وعذاب في القبر.",
         "en": "We have reached the evening and at this very time unto Allah belongs dominion, and all praise is for Allah. None has the right to be worshipped except Allah, alone, without partner. To Him belongs dominion, and to Him belongs praise, and He is able to do all things.",
         "fr": "Nous voilà au soir et la royauté appartient à Allah, et louange à Allah. Nulle divinité si ce n'est Allah, Seul sans associé. À Lui la royauté et à Lui la louange, et Il est capable de toute chose.",
         "es": "Hemos llegado a la tarde y con ella el reino pertenece a Allah, y toda alabanza es para Allah. No hay más divinidad que Allah, Único, sin socio. Suyo es el reino y Suya es la alabanza, y Él es Todopoderoso sobre todas las cosas.",
@@ -138,7 +140,8 @@
         "ru": "Передал Муслим",
         "id": "Diriwayatkan oleh Muslim",
         "tr": "Müslim rivayet etmiştir"
-      }
+      },
+      "narrator": "عبد الله بن مسعود رضي الله عنه"
     },
     {
       "id": 5,
@@ -173,7 +176,8 @@
         "ru": "Передали Абу Давуд и ат-Тирмизи",
         "id": "Diriwayatkan oleh Abu Dawud dan Tirmidhi",
         "tr": "Ebu Davud ve Tirmizi rivayet etmiştir"
-      }
+      },
+      "narrator": "عثمان بن عفان رضي الله عنه"
     },
     {
       "id": 6,
@@ -208,7 +212,8 @@
         "ru": "Согласованный хадис",
         "id": "Disepakati",
         "tr": "Müttefekun aleyh"
-      }
+      },
+      "narrator": "أبو هريرة رضي الله عنه"
     },
     {
       "id": 7,
@@ -243,7 +248,8 @@
         "ru": "Передал аль-Бухари",
         "id": "Diriwayatkan oleh Al-Bukhari",
         "tr": "Buhari rivayet etmiştir"
-      }
+      },
+      "narrator": "حذيفة بن اليمان رضي الله عنه"
     },
     {
       "id": 8,
@@ -259,7 +265,7 @@
         "tr": "Yolculuk Duası"
       },
       "content": {
-        "ar": "الله أكبر، الله أكبر، الله أكبر، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ.",
+        "ar": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا، وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ.",
         "en": "Allah is the greatest... Glory is to Him who has provided this for us, and we could never have had it by ourselves.",
         "fr": "Allah est le plus grand... Gloire à Celui qui a mis ceci à notre service...",
         "es": "Allah es el más grande... Glorificado sea Aquel que ha puesto esto a nuestro servicio...",
@@ -278,7 +284,8 @@
         "ru": "Передал Муслим",
         "id": "Diriwayatkan oleh Muslim",
         "tr": "Müslim rivayet etmiştir"
-      }
+      },
+      "narrator": "عبد الله بن عمر رضي الله عنهما"
     },
     {
       "id": 9,
@@ -313,7 +320,8 @@
         "ru": "Передал Муслим",
         "id": "Diriwayatkan oleh Muslim",
         "tr": "Müslim rivayet etmiştir"
-      }
+      },
+      "narrator": "أبو حميد الساعدي رضي الله عنه"
     },
     {
       "id": 10,
@@ -348,7 +356,8 @@
         "ru": "Передал Муслим",
         "id": "Diriwayatkan oleh Muslim",
         "tr": "Müslim rivayet etmiştir"
-      }
+      },
+      "narrator": "أبو حميد الساعدي رضي الله عنه"
     },
     {
       "id": 11,
@@ -383,7 +392,8 @@
         "ru": "Передал Муслим",
         "id": "Diriwayatkan oleh Muslim",
         "tr": "Müslim rivayet etmiştir"
-      }
+      },
+      "narrator": "عمر بن الخطاب رضي الله عنه"
     },
     {
       "id": 12,
@@ -418,7 +428,8 @@
         "ru": "Передал Абу Давуд",
         "id": "Diriwayatkan oleh Abu Dawud",
         "tr": "Ebu Davud rivayet etmiştir"
-      }
+      },
+      "narrator": "أبو مالك الأشعري رضي الله عنه"
     },
     {
       "id": 13,
@@ -453,7 +464,8 @@
         "ru": "Передали ат-Тирмизи и Ибн Маджа",
         "id": "Diriwayatkan oleh Tirmidhi dan Ibn Majah",
         "tr": "Tirmizi ve İbni Mace rivayet etmiştir"
-      }
+      },
+      "narrator": "عائشة رضي الله عنها"
     },
     {
       "id": 14,
@@ -488,42 +500,44 @@
         "ru": "Передали Абу Давуд и ат-Тирмизи",
         "id": "Diriwayatkan oleh Abu Dawud dan Tirmidhi",
         "tr": "Ebu Davud ve Tirmizi rivayet etmiştir"
-      }
+      },
+      "narrator": "معاذ بن أنس رضي الله عنه"
     },
     {
       "id": 15,
       "category": "general",
       "title": {
-        "ar": "الاستغفار والتسبيح",
-        "en": "Tasbih and Istighfar",
-        "fr": "Tasbih et Istighfar",
-        "es": "Tasbih e Istighfar",
-        "de": "Tasbih und Istighfar",
-        "ru": "Тасбих и истигфар",
-        "id": "Tasbih dan Istighfar",
-        "tr": "Tesbih ve İstiğfar"
+        "ar": "التسبيح مائة مرة",
+        "en": "Tasbih one hundred times",
+        "fr": "Tasbih cent fois",
+        "es": "Tasbih cien veces",
+        "de": "Tasbih hundertmal",
+        "ru": "Тасбих сто раз",
+        "id": "Tasbih seratus kali",
+        "tr": "Yüz kez tesbih"
       },
       "content": {
-        "ar": "سبحان الله والحمد لله ولا إله إلا الله والله أكبر.",
-        "en": "Glory is to Allah, all praise is for Allah, none has the right to be worshipped except Allah, and Allah is the greatest.",
-        "fr": "Gloire à Allah, louange à Allah, nulle divinité si ce n'est Allah, et Allah est le plus grand.",
-        "es": "Glorificado sea Allah, toda alabanza es para Allah, no hay más divinidad que Allah, y Allah es el más grande.",
-        "de": "Preis sei Allah, alles Lob gebührt Allah, es gibt keinen Gott außer Allah, und Allah ist am größten.",
-        "ru": "Пречист Аллах, хвала Аллаху, нет бога, кроме Аллаха, и Аллах велик.",
-        "id": "Maha Suci Allah, segala puji bagi Allah, tidak ada Tuhan selain Allah, dan Allah Maha Besar.",
-        "tr": "Allah'ı tesbih ederim, hamd Allah'a mahsustur, Allah'tan başka ilah yoktur ve Allah en büyüktür."
+        "ar": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.",
+        "en": "Glory and praise be to Allah.",
+        "fr": "Gloire et louange à Allah.",
+        "es": "Gloria y alabanza a Allah.",
+        "de": "Allah gebührt Ruhm und Lob.",
+        "ru": "Пречист Аллах, и Ему хвала.",
+        "id": "Mahasuci Allah dan segala puji bagi-Nya.",
+        "tr": "Allah'ı hamdiyle tesbih ederim."
       },
       "repeat": 100,
       "reference": {
-        "ar": "رواه مسلم",
-        "en": "Sahih Muslim",
-        "fr": "Rapporté par Muslim",
-        "es": "Registrado por Muslim",
-        "de": "Überliefert von Muslim",
-        "ru": "Передал Муслим",
-        "id": "Diriwayatkan oleh Muslim",
-        "tr": "Müslim rivayet etmiştir"
-      }
+        "ar": "متفق عليه",
+        "en": "Sahih Al-Bukhari & Muslim",
+        "fr": "Al-Bukhari et Muslim",
+        "es": "Al-Bujari y Muslim",
+        "de": "Al-Bukhari und Muslim",
+        "ru": "Аль-Бухари и Муслим",
+        "id": "Al-Bukhari dan Muslim",
+        "tr": "Buhari ve Müslim"
+      },
+      "narrator": "أبو هريرة رضي الله عنه"
     }
   ]
 }
