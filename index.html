@@ -53,6 +53,7 @@
         <nav class="view-nav" aria-label="أقسام التطبيق">
             <button type="button" class="view-tab active" data-view="homeView" aria-pressed="true" id="homeNav">الرئيسية</button>
             <button type="button" class="view-tab" data-view="adhkarView" aria-pressed="false" id="adhkarNav">الأذكار</button>
+<button type="button" class="view-tab" data-view="tasbihView" aria-pressed="false" id="tasbihNav">عداد الذكر</button>
         </nav>
 
         <div id="homeView">
@@ -81,6 +82,8 @@
                 <div id="countdownTimer" class="timer-digits">--:--:--</div>
             </div>
             <div class="prayer-times-grid" id="prayerTimesGrid"></div>
+<div class="row"><input id="cityInput" placeholder="المدينة، الدولة" aria-label="المدينة"><button id="cityBtn" class="primary-btn">بحث</button><button id="gpsBtn" class="primary-btn">موقعي</button></div>
+<div class="row"><label for="methodSelect">طريقة الحساب</label><select id="methodSelect" class="control-btn"><option value="4">أم القرى</option><option value="3">رابطة العالم الإسلامي</option><option value="5">المصرية</option><option value="2">أمريكا الشمالية</option><option value="1">كراتشي</option><option value="8">الخليج</option><option value="9">الكويت</option><option value="10">قطر</option><option value="13">تركيا</option></select></div>
         </section>
 
         <!-- Section 2: Qibla Direction -->
@@ -90,10 +93,9 @@
                 <h2 id="qiblaTitle">اتجاه القبلة</h2>
             </div>
             <div class="qibla-container">
-                <div class="compass-circle" id="compassCircle">
-                    <div class="compass-arrow" id="compassArrow"><i class="fa-solid fa-arrow-up"></i></div>
-                </div>
-                <p id="qiblaText">حساب اتجاه القبلة وحركة الجهاز...</p>
+                <div class="compass-wrap"><div class="pointer">▲</div><div class="compass-circle" id="compassCircle"><b class="north">N</b><div class="kaaba-orbit" id="kaabaOrbit"><span>🕋</span></div></div></div>
+<button id="compassBtn" class="primary-btn">تشغيل البوصلة</button>
+<p id="qiblaText">حساب اتجاه القبلة وحركة الجهاز...</p>
             </div>
         </section>
 
@@ -107,6 +109,7 @@
                 <i class="fa-solid fa-quote-right quote-icon"></i>
                 <p id="hadithContent">جاري تحميل الحديث الشريف...</p>
                 <span id="hadithReference" class="reference"></span>
+<details id="hadithDetails"><summary>تفاصيل الحديث</summary><div id="hadithMeta"></div><a id="hadithLink" target="_blank" rel="noopener">الشرح في الدرر السنية</a></details>
             </div>
         </section>
 
@@ -117,12 +120,14 @@
                 <h2 id="settingsTitle">الإعدادات والتنبيهات</h2>
             </div>
             <div class="setting-item">
-                <span id="notifSettingText">تفعيل إشعارات الصلاة والأذكار مع الأذان</span>
+                <span id="notifSettingText">تفعيل إشعارات الصلاة والأذكار</span>
                 <label class="switch">
                     <input type="checkbox" id="notifToggle">
                     <span class="slider round"></span>
                 </label>
             </div>
+<div class="row"><button id="icsBtn" class="primary-btn">أضف مواقيت الشهر للتقويم</button></div>
+<p class="note">تنبيهات التطبيق تعمل وهو مفتوح. للتنبيه وهو مغلق استخدم التقويم.</p>
         </section>
         </div>
 
@@ -146,6 +151,11 @@
             <div class="adhkar-list" id="adhkarList"></div>
         </section>
 
+<section class="card" id="tasbihView" hidden>
+<div class="row"><select id="tasbihPhrase" class="control-btn" aria-label="الذكر"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>لا إله إلا الله</option><option>أستغفر الله</option><option>اللهم صل وسلم على نبينا محمد</option></select>
+<select id="tasbihGoal" class="control-btn" aria-label="الهدف"><option value="33">33</option><option value="100">100</option><option value="0">بلا حد</option></select></div>
+<button id="tasbihBtn" type="button"><span id="tasbihCount">0</span></button>
+<p id="tasbihTotal" class="note"></p><button id="tasbihReset" class="primary-btn">تصفير</button></section>
     </main>
 
     <!-- Footer -->

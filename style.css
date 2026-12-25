@@ -481,3 +481,16 @@ footer {
     .control-btn { padding: 0.5rem; }
 }
 
+
+[hidden]{display:none!important}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;margin-top:12px}
+.row input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;font:inherit}
+.note{opacity:.75;font-size:.85rem;text-align:center;margin-top:10px}
+.compass-wrap{text-align:center;margin-bottom:10px}.pointer{color:#10b981;font-size:1.4rem}
+.compass-wrap .compass-circle{position:relative;width:200px;height:200px;margin:auto;transition:transform .15s linear}
+.north{position:absolute;top:8px;left:0;right:0}
+.kaaba-orbit{position:absolute;inset:0}.kaaba-orbit span{position:absolute;top:24px;left:calc(50% - 20px);width:40px;font-size:32px}
+#hadithDetails{margin-top:12px;line-height:1.9}#hadithDetails a{color:#10b981}
+#tasbihView{text-align:center}
+#tasbihBtn{width:230px;height:230px;border-radius:50%;margin:24px auto;display:block;border:10px double #d4a72c;background:#0f5c46;color:#fff;font-size:4rem;cursor:pointer;touch-action:manipulation;user-select:none}
+#tasbihBtn:active{transform:scale(.97)}

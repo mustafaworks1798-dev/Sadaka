@@ -12,7 +12,7 @@ const translations = {
         hadithTitle: "حديث اليوم النبوي",
         adhkarHeaderTitle: "الأذكار والأدعية",
         settingsTitle: "الإعدادات والتنبيهات",
-        notifText: "تفعيل إشعارات الصلاة والأذكار مع الأذان",
+        notifText: "تفعيل إشعارات الصلاة والأذكار",
         nextPrayer: "الصلاة القادمة:",
         installText: "تثبيت تطبيق Sadaka على هاتفك لسهولة الوصول",
         installBtn: "تثبيت",
@@ -35,7 +35,7 @@ const translations = {
         hadithTitle: "Daily Hadith",
         adhkarHeaderTitle: "Adhkar & Supplications",
         settingsTitle: "Settings & Notifications",
-        notifText: "Enable Prayer & Adhkar Notifications with Adhan",
+        notifText: "Enable Prayer & Adhkar Notifications",
         nextPrayer: "Next prayer:",
         installText: "Install Sadaka app on your phone",
         installBtn: "Install",
@@ -156,6 +156,7 @@ function initLanguageAndFirstOpen() {
         const activeTab = document.querySelector('.tab-btn.active');
         loadAdhkar(activeTab.dataset.category);
         if (prayerTimesData) renderPrayerTimes(prayerTimesData);
+        calculateQibla(userLat, userLon);
     });
 }
 
@@ -172,6 +173,7 @@ function updateStaticTexts() {
     document.getElementById('installBtn').innerText = t.installBtn;
     document.getElementById('homeNav').innerText = t.homeNav;
     document.getElementById('adhkarNav').innerText = t.adhkarNav;
+    document.getElementById('tasbihNav').innerText = currentLang === 'ar' ? 'عداد الذكر' : 'Tasbih';
 
     Object.keys(t.tabs).forEach(key => {
         const btn = document.querySelector(`.tab-btn[data-category="${key}"]`);
@@ -200,165 +202,137 @@ function initPWA() {
 }
 
 // Geolocation & Prayer Times
-let userLat = 21.3891;
-let userLon = 39.8579;
+const PRAYERS = ['Fajr','Dhuhr','Asr','Maghrib','Isha'];
+const $ = id => document.getElementById(id);
+const tr = (ar, en) => currentLang === 'ar' ? ar : en;
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+let userLat = 21.3891, userLon = 39.8579, place = 'مكة المكرمة (الافتراضي)', timesDay = '', timer = null, lastTick = Date.now();
 
 function fetchLocationAndPrayers() {
-    if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(position => {
-            userLat = position.coords.latitude;
-            userLon = position.coords.longitude;
-            calculateQibla(userLat, userLon);
-            fetchPrayerTimes(userLat, userLon);
-        }, () => {
-            fetchPrayerTimes(userLat, userLon);
-            calculateQibla(userLat, userLon);
-            document.getElementById('locationName').innerText = "مكة المكرمة (الافتراضي)";
-        });
-    }
+    const saved = JSON.parse(localStorage.getItem('sadaka_place') || 'null');
+    $('methodSelect').value = localStorage.getItem('sadaka_method') || '4';
+    if (saved) { ({lat: userLat, lon: userLon, name: place} = saved); refresh(); }
+    else { refresh(); locate(); }
 }
+function setPlace(lat, lon, name) {
+    userLat = lat; userLon = lon; place = name;
+    localStorage.setItem('sadaka_place', JSON.stringify({lat, lon, name}));
+    refresh();
+}
+function locate() {
+    navigator.geolocation?.getCurrentPosition(
+        p => setPlace(p.coords.latitude, p.coords.longitude, tr('موقعي الحالي','My location')),
+        () => { $('locationName').innerText = place; });
+}
+function refresh() { calculateQibla(userLat, userLon); fetchPrayerTimes(); }
+const query = () => `latitude=${userLat}&longitude=${userLon}&method=${$('methodSelect').value}`;
 
-async function fetchPrayerTimes(lat, lon) {
+async function fetchPrayerTimes() {
+    timesDay = dayKey();
+    const d = new Date();
     try {
-        const response = await fetch(`https://api.aladhan.com/v1/timings?latitude=${lat}&longitude=${lon}&method=4`);
-        const data = await response.json();
-        prayerTimesData = data.data.timings;
-        renderPrayerTimes(prayerTimesData);
-        document.getElementById('locationName').innerText = `${data.data.meta.timezone}`;
-        startCountdownEngine(prayerTimesData);
-    } catch (error) {
-        console.error("Error fetching prayer times:", error);
+        const res = await fetch(`https://api.aladhan.com/v1/timings/${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}?${query()}`);
+        prayerTimesData = (await res.json()).data.timings;
+        $('locationName').innerText = place;
+        clearInterval(timer);
+        nextPrayerObj = null; lastTick = Date.now();
+        tick(); timer = setInterval(tick, 1000);
+    } catch (e) {
+        timesDay = '';
+        $('locationName').innerText = tr('تعذر جلب المواقيت، تحقق من الاتصال','Could not load times, check connection');
     }
 }
-
-function renderPrayerTimes(times) {
-    const grid = document.getElementById('prayerTimesGrid');
-    const activePrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    grid.innerHTML = '';
-
-    activePrayers.forEach(prayer => {
-        const timeStr = times[prayer];
-        const t = translations[currentLang] || translations['en'];
-        const translatedName = t.prayers[prayer] || prayer;
-        const card = document.createElement('div');
-        card.className = `prayer-card ${nextPrayerObj && nextPrayerObj.name === prayer ? 'active' : ''}`;
-        card.innerHTML = `
-            <div>${translatedName}</div>
-            <div class="time">${timeStr}</div>
-        `;
-        grid.appendChild(card);
+function at(time, plusDays = 0) {
+    const [h, m] = time.split(':').map(Number), d = new Date();
+    d.setDate(d.getDate() + plusDays); d.setHours(h, m, 0, 0);
+    return d.getTime();
+}
+function tick() {
+    const now = Date.now();
+    const crossed = t => lastTick < t && now >= t && now - t < 120000;
+    const names = (translations[currentLang] || translations.en).prayers;
+    PRAYERS.forEach(p => {
+        const t = at(prayerTimesData[p]);
+        if (crossed(t - 600000)) notify(tr('اقتربت الصلاة','Prayer soon'), `${names[p]}: ${tr('بعد 10 دقائق','in 10 minutes')}`);
+        if (crossed(t)) triggerAdhanSoundAndNotification(names[p]);
     });
+    if (crossed(at(prayerTimesData.Fajr) + 1200000)) notify(tr('أذكار الصباح','Morning adhkar'), tr('لا تنس أذكارك','Time for your adhkar'));
+    if (crossed(at(prayerTimesData.Asr) + 1200000)) notify(tr('أذكار المساء','Evening adhkar'), tr('لا تنس أذكارك','Time for your adhkar'));
+    lastTick = now;
+    let name = PRAYERS.find(p => at(prayerTimesData[p]) > now), target;
+    if (name) target = at(prayerTimesData[name]); else { name = 'Fajr'; target = at(prayerTimesData.Fajr, 1); }
+    const changed = nextPrayerObj?.name !== name;
+    nextPrayerObj = { name, diff: Math.ceil((target - now) / 1000) };
+    if (changed) renderPrayerTimes(prayerTimesData);
+    updateCountdownDisplay();
+    if (timesDay !== dayKey()) { fetchPrayerTimes(); loadDailyHadith(); loadAdhkar(document.querySelector('.tab-btn.active').dataset.category); }
 }
-
-// Countdown Engine & Next Prayer logic
-function startCountdownEngine(times) {
-    const activePrayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-    
-    setInterval(() => {
-        const now = new Date();
-        let currentSeconds = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
-        
-        let found = false;
-        for (let prayer of activePrayers) {
-            const [pHour, pMin] = times[prayer].split(':').map(Number);
-            let pSeconds = pHour * 3600 + pMin * 60;
-            
-            if (pSeconds > currentSeconds) {
-                let diff = pSeconds - currentSeconds;
-                nextPrayerObj = { name: prayer, diff: diff };
-                found = true;
-                break;
-            }
-        }
-        
-        if (!found) {
-            // If all prayers passed today, next is Fajr tomorrow
-            const [pHour, pMin] = times['Fajr'].split(':').map(Number);
-            let pSeconds = pHour * 3600 + pMin * 60;
-            let diff = (24 * 3600 - currentSeconds) + pSeconds;
-            nextPrayerObj = { name: 'Fajr', diff: diff };
-        }
-
-        updateCountdownDisplay();
-    }, 1000);
+function renderPrayerTimes(times) {
+    const names = (translations[currentLang] || translations.en).prayers;
+    $('prayerTimesGrid').innerHTML = PRAYERS.map(p => `<div class="prayer-card ${nextPrayerObj?.name === p ? 'active' : ''}"><div>${names[p]}</div><div class="time">${times[p]}</div></div>`).join('');
 }
-
 function updateCountdownDisplay() {
-    if (!nextPrayerObj) return;
-    const t = translations[currentLang] || translations['en'];
-    const translatedName = t.prayers[nextPrayerObj.name] || nextPrayerObj.name;
-    
-    document.getElementById('nextPrayerName').innerText = translatedName;
-    
-    let diff = nextPrayerObj.diff;
-    let hours = Math.floor(diff / 3600);
-    let minutes = Math.floor((diff % 3600) / 60);
-    let seconds = diff % 60;
-    
-    const formatted = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
-    document.getElementById('countdownTimer').innerText = formatted;
-    
-    if (diff <= 0) {
-        triggerAdhanSoundAndNotification(translatedName);
-    }
+    const {name, diff} = nextPrayerObj;
+    $('nextPrayerName').innerText = (translations[currentLang] || translations.en).prayers[name];
+    $('countdownTimer').innerText = [diff/3600, diff%3600/60, diff%60].map(n => String(Math.floor(n)).padStart(2,'0')).join(':');
 }
 
-// Qibla Direction & Device Orientation (Fixed to update with location/device)
+// Qibla
+let gotHeading = false;
 function calculateQibla(lat, lon) {
-    const kaabaLat = 21.4225 * Math.PI / 180;
-    const kaabaLon = 39.8262 * Math.PI / 180;
-    const userLatRad = lat * Math.PI / 180;
-    const userLonRad = lon * Math.PI / 180;
-
-    const y = Math.sin(kaabaLon - userLonRad);
-    const x = Math.cos(userLatRad) * Math.tan(kaabaLat) - Math.sin(userLatRad) * Math.cos(kaabaLon - userLonRad);
-    let qibla = Math.atan2(y, x) * 180 / Math.PI;
-    qibla = (qibla + 360) % 360;
-
-    window.qiblaAngle = qibla;
-    document.getElementById('qiblaText').innerText = `اتجاه القبلة: ${qibla.toFixed(1)}° من الشمال`;
+    const r = Math.PI/180, kLat = 21.4225*r, dLon = (39.8262 - lon)*r;
+    const q = Math.atan2(Math.sin(dLon), Math.cos(lat*r)*Math.tan(kLat) - Math.sin(lat*r)*Math.cos(dLon)) / r;
+    window.qiblaAngle = (q + 360) % 360;
+    $('kaabaOrbit').style.transform = `rotate(${qiblaAngle}deg)`;
+    $('qiblaText').innerText = tr(`القبلة ${qiblaAngle.toFixed(0)}° من الشمال`, `Qibla: ${qiblaAngle.toFixed(0)}° from north`);
 }
-
+function onOrient(e) {
+    let heading = e.webkitCompassHeading;
+    if (heading == null) { if (!e.absolute || e.alpha == null) return; heading = 360 - e.alpha; }
+    heading = (heading + (screen.orientation?.angle || 0)) % 360;
+    gotHeading = true;
+    $('compassCircle').style.transform = `rotate(${-heading}deg)`;
+    const off = ((qiblaAngle - heading + 540) % 360) - 180;
+    $('qiblaText').innerText = Math.abs(off) < 5 ? tr('أنت باتجاه القبلة 🕋','You are facing the Qibla 🕋') : tr('أدر الهاتف حتى تصبح 🕋 تحت السهم','Turn until 🕋 is under the arrow');
+}
+function listen() {
+    window.addEventListener('deviceorientationabsolute', onOrient);
+    window.addEventListener('deviceorientation', onOrient);
+}
 function initCompass() {
-    if (window.DeviceOrientationEvent) {
-        window.addEventListener('deviceorientation', (event) => {
-            let compass = event.alpha; // compass direction
-            if (event.webkitCompassHeading) {
-                compass = event.webkitCompassHeading; // iOS support
-            }
-            if (compass !== null && window.qiblaAngle !== undefined) {
-                let rotation = window.qiblaAngle - compass;
-                document.getElementById('compassArrow').style.transform = `rotate(${rotation}deg)`;
-            }
-        }, true);
-    }
+    listen();
+    $('compassBtn').onclick = async () => {
+        try { if (window.DeviceOrientationEvent?.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (e) {}
+        listen();
+        setTimeout(() => { if (!gotHeading) $('qiblaText').innerText = tr(`لا توجد بوصلة. القبلة ${qiblaAngle.toFixed(0)}° من الشمال`, `No compass. Qibla is ${qiblaAngle.toFixed(0)}° from north`); }, 1500);
+    };
 }
 
-// Load Hadith with fix for JSON format and errors
+// Daily hadith: random order, no repeats until all are shown
+function shuffle(n, avoid) {
+    const a = [...Array(n).keys()];
+    for (let i = n-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; }
+    if (a[0] === avoid) a.push(a.shift());
+    return a;
+}
 async function loadDailyHadith() {
     try {
-        const response = await fetch('hediths.json');
-        if (!response.ok) throw new Error('Network response was not ok');
-        const data = await response.json();
-        const hadiths = data.hadiths || [];
-        
-        if (hadiths.length > 0) {
-            const dayIndex = new Date().getDate() % hadiths.length;
-            const hadith = hadiths[dayIndex];
-            
-            const contentObj = hadith.text || {};
-            const refObj = hadith.narrator || {};
-            
-            const content = contentObj[currentLang] || contentObj['ar'] || Object.values(contentObj)[0] || "لا يوجد نص متاح";
-            const ref = refObj[currentLang] || refObj['ar'] || Object.values(refObj)[0] || "";
-
-            document.getElementById('hadithContent').innerText = content;
-            document.getElementById('hadithReference').innerText = `- ${ref}`;
+        const list = (await (await fetch('hediths.json')).json()).hadiths;
+        let st = JSON.parse(localStorage.getItem('sadaka_hadith') || 'null');
+        const today = dayKey();
+        if (!st || st.order.length !== list.length) st = {order: shuffle(list.length), pos: 0, day: today};
+        else if (st.day !== today) {
+            st.day = today;
+            if (++st.pos >= st.order.length) { st.order = shuffle(list.length, st.order.at(-1)); st.pos = 0; }
         }
-    } catch (error) {
-        console.error("Hadith loading error:", error);
-        document.getElementById('hadithContent').innerText = "عذراً، تعذر جلب الأحاديث النبوية. تأكد من وجود ملف hediths.json بشكل صحيح.";
-        document.getElementById('hadithReference').innerText = "";
+        localStorage.setItem('sadaka_hadith', JSON.stringify(st));
+        const h = list[st.order[st.pos]], pick = o => o[currentLang] || o.ar;
+        $('hadithContent').innerText = pick(h.text);
+        $('hadithReference').innerText = `- ${pick(h.narrator)}`;
+        $('hadithMeta').innerText = `الراوي: ${h.narrator.ar}\nالمصدر: ${h.source}\nالدرجة: ${h.grade}`;
+        $('hadithLink').href = 'https://dorar.net/hadith/search?q=' + encodeURIComponent(h.text.ar.replace(/[.:]$/,''));
+    } catch (e) {
+        $('hadithContent').innerText = tr('تعذر تحميل الحديث','Could not load the hadith');
     }
 }
 
@@ -468,9 +442,7 @@ async function loadAdhkar(category) {
 function setupEventListeners() {
     document.querySelectorAll('.view-tab').forEach(button => {
         button.addEventListener('click', () => {
-            const showAdhkar = button.dataset.view === 'adhkarView';
-            document.getElementById('homeView').hidden = showAdhkar;
-            document.getElementById('adhkarView').hidden = !showAdhkar;
+            ['homeView','adhkarView','tasbihView'].forEach(v => $(v).hidden = v !== button.dataset.view);
             document.querySelectorAll('.view-tab').forEach(tab => {
                 const active = tab === button;
                 tab.classList.toggle('active', active);
@@ -508,81 +480,71 @@ function setupEventListeners() {
         }
     });
 
-    // Notifications Toggle
-    const notifToggle = document.getElementById('notifToggle');
-    notifToggle.addEventListener('change', (e) => {
-        if (e.target.checked) {
-            Notification.requestPermission().then(permission => {
-                if (permission !== 'granted') {
-                    e.target.checked = false;
-                    localStorage.setItem('sadaka_notif', 'false');
-                    alert("تم رفض إذن الإشعارات من المتصفح.");
-                } else {
-                    localStorage.setItem('sadaka_notif', 'true');
-                }
-            });
-        } else {
-            localStorage.setItem('sadaka_notif', 'false');
+    // Notifications, location, tasbih
+    const toggle = $('notifToggle');
+    toggle.onchange = async () => {
+        if (toggle.checked) {
+            const ok = 'Notification' in window && await Notification.requestPermission() === 'granted';
+            toggle.checked = ok;
+            if (ok) { notify('Sadaka', tr('تم تفعيل الإشعارات','Notifications enabled'), true); }
+            else alert(tr('الإشعارات غير مسموحة أو غير مدعومة','Notifications are blocked or unsupported'));
         }
-    });
+        localStorage.setItem('sadaka_notif', String(toggle.checked));
+    };
+    $('icsBtn').onclick = exportCalendar;
+    $('gpsBtn').onclick = locate;
+    $('methodSelect').onchange = e => { localStorage.setItem('sadaka_method', e.target.value); fetchPrayerTimes(); };
+    $('cityBtn').onclick = async () => {
+        const city = $('cityInput').value.trim();
+        if (!city) return;
+        try {
+            const m = (await (await fetch(`https://api.aladhan.com/v1/timingsByAddress?address=${encodeURIComponent(city)}`)).json()).data.meta;
+            setPlace(m.latitude, m.longitude, city);
+        } catch (e) { alert(tr('لم أجد المدينة','City not found')); }
+    };
+    let tb = JSON.parse(localStorage.getItem('sadaka_tasbih') || '{"count":0,"total":0}');
+    const draw = () => {
+        $('tasbihCount').innerText = tb.count;
+        $('tasbihTotal').innerText = `${tr('المجموع الكلي','Total')}: ${tb.total}`;
+        localStorage.setItem('sadaka_tasbih', JSON.stringify(tb));
+    };
+    $('tasbihBtn').onclick = () => {
+        const goal = +$('tasbihGoal').value;
+        if (goal && tb.count >= goal) tb.count = 0;
+        tb.count++; tb.total++; draw();
+        navigator.vibrate?.(tb.count === goal ? [200,100,200] : 30);
+    };
+    $('tasbihReset').onclick = () => { tb.count = 0; draw(); };
+    $('tasbihPhrase').onchange = () => { tb.count = 0; draw(); };
+    draw();
 }
 
-// Auto prompt notifications on startup
 function initNotificationsOnStartup() {
-    const notifToggle = document.getElementById('notifToggle');
-    const savedNotif = localStorage.getItem('sadaka_notif');
-
-    if (savedNotif === 'true') {
-        notifToggle.checked = true;
-    } else if (savedNotif === 'false') {
-        notifToggle.checked = false;
-    } else {
-        // First time asking automatically
-        if ("Notification" in window) {
-            Notification.requestPermission().then(permission => {
-                if (permission === 'granted') {
-                    notifToggle.checked = true;
-                    localStorage.setItem('sadaka_notif', 'true');
-                } else {
-                    notifToggle.checked = false;
-                    localStorage.setItem('sadaka_notif', 'false');
-                }
-            });
-        }
-    }
+    $('notifToggle').checked = localStorage.getItem('sadaka_notif') === 'true' && window.Notification?.permission === 'granted';
 }
-
-// Built-in Adhan sound simulation using Web Audio API + Push Notification
-function triggerAdhanSoundAndNotification(prayerName) {
-    if (localStorage.getItem('sadaka_notif') === 'true') {
-        if (Notification.permission === 'granted') {
-            new Notification("حان الآن وقت الصلاة", {
-                body: `حين أذن لصلاة ${prayerName}. حي على الصلاة حي على الفلاح.`,
-                icon: "icon.png"
-            });
-        }
-        playAdhanTone();
-    }
+async function notify(title, body, force) {
+    if (!force && localStorage.getItem('sadaka_notif') !== 'true') return;
+    if (window.Notification?.permission !== 'granted') return;
+    const reg = await navigator.serviceWorker?.ready;
+    reg?.showNotification(title, {body, icon: 'icon-192.png', badge: 'icon-192.png', silent: true});
 }
-
-function playAdhanTone() {
+function triggerAdhanSoundAndNotification(name) {
+    if (localStorage.getItem('sadaka_notif') !== 'true') return;
+    notify(tr('حان الآن وقت الصلاة','Prayer time'), tr(`حان وقت صلاة ${name}`, `It is time for ${name}`));
+}
+async function exportCalendar() {
     try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const oscillator = audioCtx.createOscillator();
-        const gainNode = audioCtx.createGain();
-
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(440, audioCtx.currentTime); // A4 note simulation for Adhan beep/tone
-        gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-
-        oscillator.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-
-        oscillator.start();
-        oscillator.stop(audioCtx.currentTime + 1.5);
-    } catch (e) {
-        console.log("Audio Context not allowed without interaction yet.");
-    }
+        const d = new Date();
+        const days = (await (await fetch(`https://api.aladhan.com/v1/calendar/${d.getFullYear()}/${d.getMonth()+1}?${query()}`)).json()).data;
+        const out = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sadaka//AR'];
+        days.forEach(day => PRAYERS.forEach(p => {
+            const [dd,mm,yy] = day.date.gregorian.date.split('-');
+            const start = `${yy}${mm}${dd}T${day.timings[p].slice(0,5).replace(':','')}00`;
+            out.push('BEGIN:VEVENT',`UID:${start}-${p}@sadaka`,`DTSTAMP:${start}Z`,`DTSTART:${start}`,'DURATION:PT10M',`SUMMARY:${translations.ar.prayers[p]}`,'BEGIN:VALARM','TRIGGER:PT0M','ACTION:DISPLAY','DESCRIPTION:Sadaka','END:VALARM','END:VEVENT');
+        }));
+        out.push('END:VCALENDAR');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([out.join('\r\n')], {type: 'text/calendar'}));
+        a.download = 'sadaka-prayers.ics'; a.click();
+    } catch (e) { alert(tr('تعذر إنشاء التقويم','Could not create calendar')); }
 }
-
-
